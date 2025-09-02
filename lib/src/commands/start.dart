@@ -260,8 +260,7 @@ class MigrateStartCommand extends MigrateCommand {
     logger.printStatus(
       'The migrate tool has staged proposed changes in the migrate staging directory.\n',
     );
-    logger.printStatus('Guided conflict resolution wizard:');
-    printCommandText('resolve-conflicts', logger, standalone: !isSubcommand);
+    
     logger.printStatus('Check the status and diffs of the migration with:');
     printCommandText('status', logger, standalone: !isSubcommand);
     logger.printStatus('Abandon the proposed migration with:');

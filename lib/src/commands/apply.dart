@@ -161,8 +161,6 @@ class MigrateApplyCommand extends MigrateCommand {
       logger.printStatus(
         'Conflicting files found. Resolve these conflicts and try again.',
       );
-      logger.printStatus('Guided conflict resolution wizard:');
-      printCommandText('resolve-conflicts', logger, standalone: !isSubcommand);
       return const CommandResult(ExitStatus.fail);
     }
 

@@ -24,16 +24,20 @@ any migrations that are broken.
 
 ## Usage
 
+### Installation
+
+```shell
+dart pub global activate --source git https://github.com/frederikstonge/flutter_migrate.git
+```
+
 To run the tool enter the root directory of your flutter project and run:
 
-  `dart run <path_to_flutter_migrate_package>/bin/flutter_migrate.dart <subcommand> [parameters]`
+  `flutter_migrate <subcommand> [parameters]`
 
 The core subcommand sequence to use is `start`, `apply`.
 
 * `start` will generate a migration that will be staged in the `migration_staging_directory`
   in your project home. This command may take some time to complete depending on network speed.
-  The generated migration may have conflicts that should be manually resolved or resolved with
-  the `resolve-conflicts` subcommand.
 
 * `apply` will apply staged changes to the actual project. Any merge conflicts should be resolved
   in the staging directory before applying
@@ -44,7 +48,3 @@ These additional commands help you manage and navigate the migration:
   Any files with conflicts will also be highlighted.
 
 * `abandon` Abandons the existing migration by deleting the staging directory.
-
-* `resolve-conflicts` Wizard that assists in resolving routine conflicts. The wizard will
-  routinely show each conflict where the option to keep the old code, new code, or skip and
-  resolve manually are presented.

@@ -195,8 +195,6 @@ class MigrateStatusCommand extends MigrateCommand {
         manifest.remainingConflictFiles(stagingDirectory).isEmpty;
 
     if (!readyToApply) {
-      logger.printStatus('Guided conflict resolution wizard:');
-      printCommandText('resolve-conflicts', logger, standalone: !isSubcommand);
       logger.printStatus('Resolve conflicts and accept changes with:');
     } else {
       logger.printStatus(

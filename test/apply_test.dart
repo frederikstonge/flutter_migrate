@@ -192,9 +192,7 @@ Modified files:
 Unable to apply migration. The following files in the migration working directory still have unresolved conflicts:
   - conflict/conflict.file
 Conflicting files found. Resolve these conflicts and try again.
-Guided conflict resolution wizard:
-
-    $ flutter migrate resolve-conflicts'''),
+'''),
       );
 
       conflictFile.writeAsStringSync('''
