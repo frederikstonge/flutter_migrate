@@ -1,6 +1,6 @@
 name: flutter_migrate
 description: A tool to migrate legacy flutter projects to modern versions.
-version: 0.1.1+1
+version: 0.2.0+1
 repository: https://github.com/frederikstonge/flutter_migrate
 issue_tracker: https://github.com/frederikstonge/flutter_migrate/issues
 publish_to: none

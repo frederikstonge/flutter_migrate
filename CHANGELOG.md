@@ -1,3 +1,7 @@
+## 0.2.0+1
+* Make package executable
+* Remove unimplemented resolve-conflicts command
+
 ## 0.1.1+1
 
 * Updates minimum supported SDK version to Flutter 3.29/Dart 3.7.
