@@ -117,7 +117,7 @@ Modified files:
 
 All conflicts resolved. Review changes above and apply the migration with:
 
-    $ flutter migrate apply
+    $ flutter_migrate apply
 '''),
       );
 

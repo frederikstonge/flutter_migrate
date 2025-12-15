@@ -20,7 +20,6 @@ class MigrateStatusCommand extends MigrateCommand {
     required this.logger,
     required this.fileSystem,
     required ProcessManager processManager,
-    this.standalone = false,
   }) : _verbose = verbose,
        migrateUtils = MigrateUtils(
          logger: logger,
@@ -68,8 +67,6 @@ class MigrateStatusCommand extends MigrateCommand {
 
   final MigrateUtils migrateUtils;
 
-  final bool standalone;
-
   @override
   final String name = 'status';
 
@@ -93,7 +90,6 @@ class MigrateStatusCommand extends MigrateCommand {
             : flutterProjectFactory.fromDirectory(
               fileSystem.directory(projectDirectory),
             );
-    final bool isSubcommand = boolArg('flutter-subcommand') ?? !standalone;
 
     if (!validateWorkingDirectory(project, logger)) {
       return CommandResult.fail();
@@ -116,7 +112,7 @@ class MigrateStatusCommand extends MigrateCommand {
       logger.printStatus(
         'No migration in progress in $stagingDirectory. Start a new migration with:',
       );
-      printCommandText('start', logger, standalone: !isSubcommand);
+      printCommandText('start', logger);
       return const CommandResult(ExitStatus.fail);
     }
 
@@ -203,7 +199,7 @@ class MigrateStatusCommand extends MigrateCommand {
         color: TerminalColor.green,
       );
     }
-    printCommandText('apply', logger, standalone: !isSubcommand);
+    printCommandText('apply', logger);
 
     return const CommandResult(ExitStatus.success);
   }

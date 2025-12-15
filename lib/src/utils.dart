@@ -411,14 +411,9 @@ void printCommand(String command, Logger logger, {bool newlineAfter = true}) {
 void printCommandText(
   String command,
   Logger logger, {
-  bool? standalone = true,
   bool newlineAfter = true,
 }) {
-  final String prefix = standalone == null
-      ? ''
-      : (standalone
-          ? 'dart run <flutter_migrate_dir>${Platform.pathSeparator}bin${Platform.pathSeparator}flutter_migrate.dart '
-          : 'flutter migrate ');
+  const String prefix = 'flutter_migrate ';
   printCommand('$prefix$command', logger, newlineAfter: newlineAfter);
 }
 

@@ -266,12 +266,12 @@ void main() {
   });
 
   testWithoutContext('printCommandText standalone', () async {
-    printCommandText('test', logger, standalone: false);
-    expect(logger.statusText, contains('flutter migrate test'));
+    printCommandText('test', logger);
+    expect(logger.statusText, contains('flutter_migrate test'));
     logger.clear();
 
-    printCommandText('rawtext', logger, standalone: null);
-    expect(logger.statusText, contains('rawtext'));
+    printCommandText('rawtext', logger);
+    expect(logger.statusText, contains('flutter_migrate rawtext'));
     logger.clear();
 
     printCommandText('fullstandalone', logger);
@@ -279,14 +279,14 @@ void main() {
       expect(
         logger.statusText,
         contains(
-          r'dart run <flutter_migrate_dir>\bin\flutter_migrate.dart fullstandalone',
+          r'flutter_migrate fullstandalone',
         ),
       );
     } else {
       expect(
         logger.statusText,
         contains(
-          'dart run <flutter_migrate_dir>/bin/flutter_migrate.dart fullstandalone',
+          'flutter_migrate fullstandalone',
         ),
       );
     }

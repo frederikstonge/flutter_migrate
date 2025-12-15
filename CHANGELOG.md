@@ -1,3 +1,8 @@
+## 0.3.0+1
+* Update packages
+* Update dart version to 3.10.1
+* Remove standalone logic
+
 ## 0.2.0+1
 * Make package executable
 * Remove unimplemented resolve-conflicts command

@@ -25,7 +25,6 @@ class MigrateApplyCommand extends MigrateCommand {
     required this.fileSystem,
     required this.terminal,
     required ProcessManager processManager,
-    this.standalone = false,
   }) : _verbose = verbose,
        _processManager = processManager,
        migrateUtils = MigrateUtils(
@@ -80,8 +79,6 @@ class MigrateApplyCommand extends MigrateCommand {
 
   final MigrateUtils migrateUtils;
 
-  final bool standalone;
-
   @override
   final String name = 'apply';
 
@@ -109,7 +106,6 @@ class MigrateApplyCommand extends MigrateCommand {
           _processManager,
           logger,
         );
-    final bool isSubcommand = boolArg('flutter-subcommand') ?? !standalone;
 
     if (!validateWorkingDirectory(project, logger)) {
       return CommandResult.fail();
@@ -143,7 +139,7 @@ class MigrateApplyCommand extends MigrateCommand {
       logger.printStatus(
         'No migration in progress at $stagingDirectory. Please run:',
       );
-      printCommandText('start', logger, standalone: !isSubcommand);
+      printCommandText('start', logger);
       return const CommandResult(ExitStatus.fail);
     }
 

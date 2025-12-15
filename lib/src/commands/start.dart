@@ -21,7 +21,6 @@ class MigrateStartCommand extends MigrateCommand {
     required this.logger,
     required this.fileSystem,
     required this.processManager,
-    this.standalone = false,
   }) : _verbose = verbose,
        migrateUtils = MigrateUtils(
          logger: logger,
@@ -118,14 +117,12 @@ class MigrateStartCommand extends MigrateCommand {
 
   final ProcessManager processManager;
 
-  final bool standalone;
-
   @override
   final String name = 'start';
 
   @override
   final String description =
-      r'Begins a new migration. Computes the changes needed to migrate the project from the base revision of Flutter to the current revision of Flutter and outputs the results in a working directory. Use `$ flutter migrate apply` accept and apply the changes.';
+      r'Begins a new migration. Computes the changes needed to migrate the project from the base revision of Flutter to the current revision of Flutter and outputs the results in a working directory. Use `$ flutter_migrate apply` accept and apply the changes.';
 
   @override
   Future<CommandResult> runCommand() async {
@@ -163,7 +160,6 @@ class MigrateStartCommand extends MigrateCommand {
       );
       return const CommandResult(ExitStatus.fail);
     }
-    final bool isSubcommand = boolArg('flutter-subcommand') ?? !standalone;
 
     if (!await gitRepoExists(project.directory.path, logger, migrateUtils)) {
       return const CommandResult(ExitStatus.fail);
@@ -190,11 +186,11 @@ class MigrateStartCommand extends MigrateCommand {
       logger.printStatus(
         'Resolve merge conflicts and accept changes with by running:',
       );
-      printCommandText('apply', logger, standalone: !isSubcommand);
+      printCommandText('apply', logger);
       logger.printStatus(
         'You may also abandon the existing migration and start a new one with:',
       );
-      printCommandText('abandon', logger, standalone: !isSubcommand);
+      printCommandText('abandon', logger);
       return const CommandResult(ExitStatus.fail);
     }
 
@@ -262,13 +258,13 @@ class MigrateStartCommand extends MigrateCommand {
     );
     
     logger.printStatus('Check the status and diffs of the migration with:');
-    printCommandText('status', logger, standalone: !isSubcommand);
+    printCommandText('status', logger);
     logger.printStatus('Abandon the proposed migration with:');
-    printCommandText('abandon', logger, standalone: !isSubcommand);
+    printCommandText('abandon', logger);
     logger.printStatus(
       'Accept staged changes after resolving any merge conflicts with:',
     );
-    printCommandText('apply', logger, standalone: !isSubcommand);
+    printCommandText('apply', logger);
 
     return const CommandResult(ExitStatus.success);
   }
